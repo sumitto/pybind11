@@ -2215,6 +2215,7 @@ public:
     bool empty() const { return size() == 0; }
     detail::dict_iterator begin() const { return {*this, 0}; }
     detail::dict_iterator end() const { return {}; }
+<<<<<<< HEAD
     void clear() /* py-non-const */ { PyDict_Clear(ptr()); }
     template <typename T>
     bool contains(T &&key) const {
@@ -2223,6 +2224,18 @@ public:
             throw error_already_set();
         }
         return result == 1;
+=======
+    void clear() const { PyDict_Clear(ptr()); }
+    bool contains(handle key) const { return PyDict_Contains(ptr(), key.ptr()) == 1; }
+    bool contains(const char *key) const { return PyDict_Contains(ptr(), pybind11::str(key).ptr()) == 1; }
+    template <typename T> object get(handle key, T &&defaultv) const {
+        PyObject* ret = PyDict_GetItem(ptr(), key.ptr());
+        return reinterpret_borrow<object>(ret ? handle(ret) : detail::object_or_cast(std::forward<T>(defaultv)));
+    }
+    template <typename T> object get(const char *key, T &&defaultv) const {
+        PyObject* ret = PyDict_GetItemString(ptr(), key);
+        return reinterpret_borrow<object>(ret ? handle(ret) : detail::object_or_cast(std::forward<T>(defaultv)));
+>>>>>>> 94824d68 (Add get method to py::dict. It works just like Python except that the default argument is not optional)
     }
 
 private:

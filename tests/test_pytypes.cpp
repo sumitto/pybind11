@@ -277,6 +277,7 @@ TEST_SUBMODULE(pytypes, m) {
         auto d2 = py::dict("z"_a = 3, **d1);
         return d2;
     });
+<<<<<<< HEAD
     m.def("dict_contains",
           [](const py::dict &dict, const py::object &val) { return dict.contains(val); });
     m.def("dict_contains",
@@ -295,6 +296,11 @@ TEST_SUBMODULE(pytypes, m) {
         py::delattr(ns, "wrong");
         py::setattr(ns, "right", py::int_(2));
         return ns;
+=======
+    m.def("dict_get_test", []() {
+        py::dict d("key"_a=1);
+        return py::make_tuple(d.get("key", 2), d.get("key2", 3));
+>>>>>>> 94824d68 (Add get method to py::dict. It works just like Python except that the default argument is not optional)
     });
 
     // test_str
